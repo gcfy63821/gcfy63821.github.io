@@ -25,7 +25,12 @@
           <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
-      {% if entry.preview %}
+      {% if entry.preview_video and page.layout == 'about' %}
+        <video class="preview z-depth-1 rounded" autoplay muted loop playsinline preload="metadata" width="100%" poster="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" aria-label="DexFly demonstrations: cutting tofu, peeling a banana, and agent writing">
+          <source src="{{ entry.preview_video | relative_url }}" type="video/mp4">
+          <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="DexFly demonstrations">
+        </video>
+      {% elsif entry.preview %}
         {% if entry.preview contains '://' %}
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
         {% else %}
